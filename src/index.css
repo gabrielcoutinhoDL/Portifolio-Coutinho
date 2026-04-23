@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Emerald Dark Theme Palette */
+  --color-bg-primary: #050807;
+  --color-bg-secondary: #0a100d;
+  --color-bg-card: #0f1a14;
+  --color-text-primary: #f0fdf4;
+  --color-text-secondary: #6b9080;
+  --color-accent: #10b981;
+  --color-accent-hover: #059669;
+  --color-accent-glow: rgba(16, 185, 129, 0.4);
+  --color-border: rgba(16, 185, 129, 0.12);
+
+  /* Configuração da animação do Meteoro para Tailwind v4 */
+  --animate-meteor-effect: meteor 5s linear infinite;
+
+  @keyframes meteor {
+    0% {
+      transform: rotate(215deg) translateX(0);
+      opacity: 1;
+    }
+
+    70% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: rotate(215deg) translateX(-1000px);
+      opacity: 0;
+    }
+  }
+}
+
+/* Alterna entre duas imagens de background */
+:root {
+  --bg-img-1: url("/src/assets/bg-1.jpg");
+  --bg-img-2: url("/src/assets/bg-2.jpg");
+}
+
+@keyframes bgSwap {
+  0%   { background-image: var(--bg-img-1); }
+  49%  { background-image: var(--bg-img-1); }
+  50%  { background-image: var(--bg-img-2); }
+  99%  { background-image: var(--bg-img-2); }
+ 100%  { background-image: var(--bg-img-1); }
+}
+
+body {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: bgSwap 12s infinite ease-in-out;
+}
+
+/* Classes utilitárias do GlowCard isoladas e sem inline-styles pesados */
+.glow-card {
+  position: relative;
+  /* w-full garante a responsividade Mobile-First (o Grid pai controlará a largura real) */
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border, rgba(16, 185, 129, 0.15));
+  background-color: var(--color-bg-card, rgba(16, 25, 20, 0.6));
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* O gradiente reage às variáveis --x e --y controladas pelo React */
+  background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%),
+      rgba(16, 185, 129, 0.12),
+      rgba(16, 185, 129, 0.04) 40%,
+      transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.1);
+}
+
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+}

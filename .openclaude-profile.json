@@ -1,0 +1,9 @@
+{
+  "profile": "openai",
+  "env": {
+    "OPENAI_BASE_URL": "https://openrouter.ai/api/v1",
+    "OPENAI_MODEL": "openai/gpt-oss-120b:free",
+    "OPENAI_API_KEY": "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"
+  },
+  "createdAt": "2026-04-23T20:20:23.671Z"
+}
